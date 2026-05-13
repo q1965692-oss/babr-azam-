@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Website</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0;
+      height: 2px; background: currentColor; transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.25s; }
+    .stagger-3 { animation-delay: 0.4s; }
+    .toast-enter { animation: toastIn 0.4s ease forwards; }
+    .toast-exit { animation: toastOut 0.3s ease forwards; }
+    @keyframes toastIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes toastOut { from { opacity:1; transform: translateY(0); } to { opacity:0; transform: translateY(-10px); } }
+    input:focus, textarea:focus { outline: none; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="font-family: 'Outfit', sans-serif;">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #0f1729;"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="main-nav" style="background: rgba(15,23,41,0.85); backdrop-filter: blur(12px);">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between"><a href="#home" id="nav-title" class="text-lg font-semibold tracking-tight" style="color: #e8c872; font-family: 'Playfair Display', serif;">Lumina Studio</a>
+     <div class="flex gap-6 items-center text-sm"><a href="#home" class="nav-link transition-colors" style="color: #b0bcd4;">Home</a> <a href="#about" class="nav-link transition-colors" style="color: #b0bcd4;">About</a> <a href="#contact" class="nav-link transition-colors" style="color: #b0bcd4;">Contact</a>
+     </div><!-- Mobile menu button --> <button id="mobile-toggle" class="hidden max-[500px]:block" style="color: #b0bcd4;" aria-label="Toggle menu"> <i data-lucide="menu" style="width:22px;height:22px;"></i> </button>
+    </div>
+   </nav><!-- Hero / Home -->
+   <section id="home" class="w-full flex items-center justify-center px-6" style="min-height: 100%; padding-top: 80px; padding-bottom: 60px; background: linear-gradient(170deg, #0f1729 0%, #1a2744 50%, #0f1729 100%);">
+    <div class="max-w-3xl text-center">
+     <div class="fade-up stagger-1 inline-block px-4 py-1 rounded-full text-xs font-medium mb-6" style="background: rgba(232,200,114,0.12); color: #e8c872; border: 1px solid rgba(232,200,114,0.2);">
+      ✦ Welcome
+     </div>
+     <h1 id="hero-heading" class="fade-up stagger-2 text-4xl md:text-6xl font-bold leading-tight mb-6" style="color: #f0f2f7; font-family: 'Playfair Display', serif;">Crafting Digital<br>
+      Experiences</h1>
+     <p id="hero-subtext" class="fade-up stagger-3 text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-10" style="color: #8896b0;">We design and build beautiful websites that connect brands with their audience. Let's create something remarkable together.</p><a href="#contact" class="fade-up stagger-3 inline-flex items-center gap-2 px-7 py-3 rounded-lg text-sm font-semibold transition-all duration-300 hover:scale-105" style="background: #e8c872; color: #0f1729;"> Get in Touch <i data-lucide="arrow-right" style="width:16px;height:16px;"></i> </a>
+    </div>
+   </section><!-- About -->
+   <section id="about" class="w-full px-6 py-24" style="background: #131d33;">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex items-center gap-3 mb-4">
+      <div class="w-8 h-[2px]" style="background: #e8c872;"></div><span class="text-xs font-semibold uppercase tracking-widest" style="color: #e8c872;">About Us</span>
+     </div>
+     <h2 id="about-heading" class="text-3xl md:text-4xl font-bold mb-8" style="color: #f0f2f7; font-family: 'Playfair Display', serif;">Who We Are</h2>
+     <div class="grid md:grid-cols-2 gap-8">
+      <p id="about-text" class="text-base leading-relaxed" style="color: #8896b0;">Lumina Studio is a creative digital agency passionate about transforming ideas into immersive web experiences. Founded in 2020, we've partnered with startups and established brands alike — blending strategy, design, and technology to tell stories that resonate.</p>
+      <div class="grid grid-cols-2 gap-4">
+       <div class="p-5 rounded-xl" style="background: rgba(232,200,114,0.06); border: 1px solid rgba(232,200,114,0.1);">
+        <div class="text-2xl font-bold mb-1" style="color: #e8c872;">
+         50+
+        </div>
+        <div class="text-xs" style="color: #8896b0;">
+         Projects Delivered
+        </div>
+       </div>
+       <div class="p-5 rounded-xl" style="background: rgba(232,200,114,0.06); border: 1px solid rgba(232,200,114,0.1);">
+        <div class="text-2xl font-bold mb-1" style="color: #e8c872;">
+         30+
+        </div>
+        <div class="text-xs" style="color: #8896b0;">
+         Happy Clients
+        </div>
+       </div>
+       <div class="p-5 rounded-xl" style="background: rgba(232,200,114,0.06); border: 1px solid rgba(232,200,114,0.1);">
+        <div class="text-2xl font-bold mb-1" style="color: #e8c872;">
+         5
+        </div>
+        <div class="text-xs" style="color: #8896b0;">
+         Years Experience
+        </div>
+       </div>
+       <div class="p-5 rounded-xl" style="background: rgba(232,200,114,0.06); border: 1px solid rgba(232,200,114,0.1);">
+        <div class="text-2xl font-bold mb-1" style="color: #e8c872;">
+         12
+        </div>
+        <div class="text-xs" style="color: #8896b0;">
+         Team Members
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact -->
+   <section id="contact" class="w-full px-6 py-24" style="background: #0f1729;">
+    <div class="max-w-2xl mx-auto">
+     <div class="flex items-center gap-3 mb-4">
+      <div class="w-8 h-[2px]" style="background: #e8c872;"></div><span class="text-xs font-semibold uppercase tracking-widest" style="color: #e8c872;">Contact</span>
+     </div>
+     <h2 id="contact-heading" class="text-3xl md:text-4xl font-bold mb-10" style="color: #f0f2f7; font-family: 'Playfair Display', serif;">Let's Talk</h2>
+     <form id="contact-form" class="space-y-5" novalidate>
+      <div><label for="name" class="block text-xs font-medium mb-2" style="color: #8896b0;">Name</label> <input type="text" id="name" placeholder="Your name" class="w-full px-4 py-3 rounded-lg text-sm transition-all duration-200" style="background: #1a2744; color: #f0f2f7; border: 1px solid #263354;" onfocus="this.style.borderColor='#e8c872'" onblur="this.style.borderColor='#263354'">
+       <p class="error-msg text-xs mt-1 hidden" style="color: #f87171;"></p>
+      </div>
+      <div><label for="email" class="block text-xs font-medium mb-2" style="color: #8896b0;">Email</label> <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-lg text-sm transition-all duration-200" style="background: #1a2744; color: #f0f2f7; border: 1px solid #263354;" onfocus="this.style.borderColor='#e8c872'" onblur="this.style.borderColor='#263354'">
+       <p class="error-msg text-xs mt-1 hidden" style="color: #f87171;"></p>
+      </div>
+      <div><label for="message" class="block text-xs font-medium mb-2" style="color: #8896b0;">Message</label> <textarea id="message" rows="4" placeholder="Tell us about your project..." class="w-full px-4 py-3 rounded-lg text-sm transition-all duration-200 resize-none" style="background: #1a2744; color: #f0f2f7; border: 1px solid #263354;" onfocus="this.style.borderColor='#e8c872'" onblur="this.style.borderColor='#263354'"></textarea>
+       <p class="error-msg text-xs mt-1 hidden" style="color: #f87171;"></p>
+      </div><button type="submit" id="submit-btn" class="w-full py-3 rounded-lg text-sm font-semibold transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2" style="background: #e8c872; color: #0f1729;"> <i data-lucide="send" style="width:16px;height:16px;"></i> Send Message </button>
+     </form>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full px-6 py-8 text-center text-xs" style="background: #0b1120; color: #4a5978; border-top: 1px solid #1a2744;">
+    © 2025 Lumina Studio. All rights reserved.
+   </footer><!-- Toast container -->
+   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
+  </div>
+  <script>
+  // Default config
+  const defaultConfig = {
+    site_title: 'Lumina Studio',
+    hero_heading: 'Crafting Digital<br>Experiences',
+    hero_subtext: 'We design and build beautiful websites that connect brands with their audience. Let\'s create something remarkable together.',
+    about_heading: 'Who We Are',
+    about_text: 'Lumina Studio is a creative digital agency passionate about transforming ideas into immersive web experiences. Founded in 2020, we\'ve partnered with startups and established brands alike — blending strategy, design, and technology to tell stories that resonate.',
+    contact_heading: 'Let\'s Talk',
+    background_color: '#0f1729',
+    surface_color: '#131d33',
+    text_color: '#f0f2f7',
+    accent_color: '#e8c872',
+    muted_text_color: '#8896b0',
+    font_family: 'Outfit',
+    font_size: 16
+  };
+
+  // Element SDK init
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('nav-title').textContent = c.site_title;
+      document.getElementById('hero-heading').innerHTML = c.hero_heading;
+      document.getElementById('hero-subtext').textContent = c.hero_subtext;
+      document.getElementById('about-heading').textContent = c.about_heading;
+      document.getElementById('about-text').textContent = c.about_text;
+      document.getElementById('contact-heading').textContent = c.contact_heading;
+
+      // Colors
+      const wrapper = document.getElementById('app-wrapper');
+      wrapper.style.backgroundColor = c.background_color;
+      document.getElementById('about').style.background = c.surface_color;
+
+      document.querySelectorAll('[style*="color: #f0f2f7"], h1, h2').forEach(el => {
+        if (el.tagName === 'H1' || el.tagName === 'H2') el.style.color = c.text_color;
+      });
+      document.getElementById('hero-heading').style.color = c.text_color;
+      document.getElementById('about-heading').style.color = c.text_color;
+      document.getElementById('contact-heading').style.color = c.text_color;
+
+      document.getElementById('nav-title').style.color = c.accent_color;
+      document.getElementById('submit-btn').style.background = c.accent_color;
+
+      // Font
+      const fontStack = `${c.font_family}, Outfit, sans-serif`;
+      document.body.style.fontFamily = fontStack;
+      const base = c.font_size;
+      document.getElementById('hero-heading').style.fontSize = `${base * 2.5}px`;
+      document.getElementById('hero-subtext').style.fontSize = `${base}px`;
+      document.getElementById('about-heading').style.fontSize = `${base * 2}px`;
+      document.getElementById('about-text').style.fontSize = `${base}px`;
+      document.getElementById('contact-heading').style.fontSize = `${base * 2}px`;
+    },
+    mapToCapabilities: (config) => {
+      const c = { ...defaultConfig, ...config };
+      const makeColor = (key) => ({
+        get: () => c[key] || defaultConfig[key],
+        set: (v) => { c[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+      });
+      return {
+        recolorables: [
+          makeColor('background_color'),
+          makeColor('surface_color'),
+          makeColor('text_color'),
+          makeColor('accent_color'),
+          makeColor('muted_text_color')
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c.font_family || defaultConfig.font_family,
+          set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => c.font_size || defaultConfig.font_size,
+          set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return new Map([
+        ['site_title', c.site_title],
+        ['hero_heading', c.hero_heading],
+        ['hero_subtext', c.hero_subtext],
+        ['about_heading', c.about_heading],
+        ['about_text', c.about_text],
+        ['contact_heading', c.contact_heading]
+      ]);
+    }
+  });
+
+  // Toast notification
+  function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    const bg = type === 'success' ? '#16a34a' : '#dc2626';
+    const icon = type === 'success' ? 'check-circle' : 'alert-circle';
+    toast.className = 'toast-enter flex items-center gap-3 px-5 py-3 rounded-xl text-sm font-medium shadow-2xl';
+    toast.style.cssText = `background:${bg}; color:#fff; min-width:250px;`;
+    toast.innerHTML = `<i data-lucide="${icon}" style="width:18px;height:18px;flex-shrink:0;"></i><span>${message}</span>`;
+    container.appendChild(toast);
+    lucide.createIcons();
+    setTimeout(() => {
+      toast.className = toast.className.replace('toast-enter', 'toast-exit');
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }
+
+  // Form validation & submission
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+    const fields = [
+      { id: 'name', msg: 'Please enter your name' },
+      { id: 'email', msg: 'Please enter a valid email' },
+      { id: 'message', msg: 'Please enter a message' }
+    ];
+
+    // Clear errors
+    document.querySelectorAll('.error-msg').forEach(el => { el.classList.add('hidden'); el.textContent = ''; });
+
+    fields.forEach(f => {
+      const input = document.getElementById(f.id);
+      const error = input.parentElement.querySelector('.error-msg');
+      const val = input.value.trim();
+      if (!val || (f.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))) {
+        error.textContent = f.msg;
+        error.classList.remove('hidden');
+        input.style.borderColor = '#f87171';
+        valid = false;
+      } else {
+        input.style.borderColor = '#263354';
+      }
+    });
+
+    if (valid) {
+      const name = document.getElementById('name').value.trim();
+      showToast(`Thanks, ${name}! We'll be in touch soon. 🎉`, 'success');
+      this.reset();
+    }
+  });
+
+  // Init icons
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fb0ddd5c375d04d',t:'MTc3ODY2Njk1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
